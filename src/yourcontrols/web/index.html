@@ -186,8 +186,211 @@
   </div>
 </div>
 
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="e<div class="row" onload="OnLoad">
+  <div class="col-12">
+    <div class="alert w-100 alert-danger alert-margin" id="alert" role="alert">
+      未连接
+      <div class="rectangle" id="rectangle-status"></div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="row">
+      <div class="col-6">
+        <div class="card w-100 themed" id="top-left-card">
+          <div class="card-body" id="network-div" hidden>
+            <h5 class="card-title">网络统计</h5>
+            <div class="network-left">
+              <p id="download-bandwidth">↓ 0.00 KB/s</p>
+              <p id="download-rate">0 数据包/秒</p>
+              <p id="network-ping" hidden>0 毫秒</p>
+            </div>
+            <div class="network-right">
+              <p id="upload-bandwidth">↑ 0.00 KB/s</p>
+              <p id="upload-rate">0 数据包/秒</p>
+              <p id="network-loss">0% 丢包</p>
+            </div>
+          </div>
+          <div class="card-body" id="join-div">
+            <h5 class="card-title">加入会话</h5>
+            <form class="needs-validation form-div" id="main-form-join" novalidate>
+              <div class="col-sm-auto bottom-margin" id="join-ip-div" hidden>
+                <label for="join-ip-input">服务器 IP 或主机名</label>
+                <input class="form-control themed" type="text" id="join-ip-input" aria-describedby="ip-feedback" placeholder="192.168.1.10" required />
+                <div class="valid-feedback">格式正确</div>
+                <div class="invalid-feedback" id="ip-feedback">请输入有效的 IP 地址或主机名。</div>
+              </div>
+              <div class="col-sm-auto bottom-margin" id="join-port-div" hidden>
+                <label for="join-port-input">端口</label>
+                <input class="form-control themed" type="text" id="join-port-input" aria-describedby="join-port-feedback" placeholder="3000" required />
+                <div class="valid-feedback">格式正确</div>
+                <div class="invalid-feedback" id="join-port-feedback">请输入有效的端口号。</div>
+              </div>
+              <div class="form-row form-check" id="session-ip-radios">
+                <div class="form-check form-check-inline" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="如果主机选择的是 IPv4，请选此项。">
+                  <input class="form-check-input" type="radio" name="ipRadios" id="session-ip4" checked />
+                  <label class="form-check-label" for="session-ip4">IPv4</label>
+                </div>
+                <div class="form-check form-check-inline" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="如果主机选择的是 IPv6，请选此项。">
+                  <input class="form-check-input" type="radio" name="ipRadios" id="session-ip6" />
+                  <label class="form-check-label" for="session-ip6">IPv6</label>
+                </div>
+              </div>
+              <div class="form-row justify-content-center small-margin">
+                <button class="btn btn-success" type="submit" id="connect-button">连接</button>
+              </div>
+            </form>
+            <button class="btn btn-secondary mx-auto mt-2" id="observer-button" style="display: block" hidden>切换为观察者</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card w-100 themed" id="top-right-card">
+          <div class="card-body" id="host-div">
+            <h5 class="card-title m-1">主机</h5>
+            <small class="text-muted m-1" id="external-ipv4"></small>
+            <small class="text-muted m-1" id="external-ipv6"></small>
+            <small class="text-muted m-1" id="session-id"></small>
+            <form class="needs-validation form-div" id="main-form-host" novalidate>
+              <div class="form-group col-sm-auto bottom-margin" id="port-div" hidden>
+                <label for="port-input">端口</label>
+                <input class="form-control themed" type="text" id="port-input-host" aria-describedby="port-feedback" placeholder="3000" required />
+                <div class="valid-feedback">格式正确</div>
+                <div class="invalid-feedback" id="port-feedback">请输入有效的端口号。</div>
+              </div>
+              <div class="form-check" id="host-ip-radios">
+                <div class="form-check form-check-inline" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="标准协议，兼容性更好。">
+                  <input class="form-check-input" type="radio" name="hostIpRadios" id="server-ip4" checked />
+                  <label class="form-check-label" for="ip4">IPv4</label>
+                </div>
+                <div class="form-check form-check-inline" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="新一代协议。若 IPv4 无法连接，可尝试此项。">
+                  <input class="form-check-input" type="radio" name="hostIpRadios" id="server-ip6" />
+                  <label class="form-check-label" for="ip6">IPv6</label>
+                </div>
+              </div>
+              <div class="form-group form-row justify-content-center small-margin align-bottom">
+                <button class="btn btn-primary" type="submit" id="server-button">启动服务器</button>
+              </div>
+            </form>
+            <button class="btn btn-primary mx-auto mt-2" id="force-button" style="display: block" hidden>夺取控制权</button>
+          </div>
+        </div>
+        <div class="card w-100 themed" id="is_user_client" hidden>
+          <div class="card-body">
+            <h5 class="card-title">主机</h5>
+            <div>只有在未连接服务器时才能创建主机。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 spacer"></div>
+  <div class="col-12">
+    <div class="row">
+      <div class="col-6">
+        <div class="card themed">
+          <div class="card-body">
+            <h5 class="card-title">客户端列表</h5>
+            <ul class="list-group" id="connection-list"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card themed" id="settings-div">
+          <div class="card-body">
+            <h5 class="card-title">设置</h5>
+            <form class="needs-validation form-div" id="settings-form" novalidate>
+              <div class="form-group col-sm-auto bottom-margin" id="fs2020-div">
+                <label for="fs2020-list" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="专为《微软模拟飞行 2020》提供的机型。若想使用 2020 开发且兼容 2024 的机型，请从此列表中选择。"><strong>机型</strong>（2020）</label>
+                <select class="form-control themed" id="fs2020-list">
+                  <option selected value="" id="default-fs2020-option"></option>
+                </select>
+              </div>
+              <div class="form-group col-sm-auto bottom-margin" id="fs2024-div">
+                <label for="fs2024-list" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="专为《微软模拟飞行 2024》提供的机型。若想使用 2020 开发且兼容 2024 的机型，请从上方 2020 列表中选择。"><strong>机型</strong>（2024）</label>
+                <select class="form-control themed" id="fs2024-list">
+                  <option selected value="" id="default-fs2024-option"></option>
+                </select>
+              </div>
+              <div class="form-group col-sm-auto bottom-margin" id="username-div">
+                <label for="username-input" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="飞行员名称或呼号。"><strong>名称</strong></label>
+                <input class="form-control themed" type="text" id="username-input" aria-describedby="username-feedback" placeholder="请输入呼号" required />
+                <div class="valid-feedback">格式正确</div>
+                <div class="invalid-feedback" id="username-feedback">请输入飞行员名称。</div>
+              </div>
+              <div class="form-group col-sm-auto bottom-margin" id="timeout-div">
+                <label for="timeout-input" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="服务器将客户端移出前的空闲秒数。若频繁掉线，说明网络存在问题。"><strong>连接超时</strong></label>
+                <input class="form-control themed" type="number" id="timeout-input" aria-describedby="timeout-feedback" placeholder="30" required />
+              </div>
+              <div class="form-group col-sm-auto bottom-margin">
+                <div class="form-check form-check-inline" id="instructor-div" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="加入的客户端将自动进入观察者模式。">
+                  <input class="form-check-input" type="checkbox" id="instructor-mode" />
+                  <label for="instructor-mode">教员模式</label>
+                </div>
+              </div>
+              <div class="form-group col-sm-auto bottom-margin">
+                <div class="form-check form-check-inline" id="streamer-div" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="连接后隐藏 IP 与会话代码。">
+                  <input class="form-check-input" type="checkbox" id="streamer-mode" />
+                  <label for="streamer-mode">直播模式</label>
+                </div>
+              </div>
+              <div class="form-group col-sm-auto bottom-margin">
+                <div class="form-check form-check-inline" id="theme-div" data-toggle="tooltip" data-placement="left" data-trigger="hover" data-delay='{"show": 600, "hide": 100}' title="深色或浅色界面。">
+                  <input class="form-check-input" type="checkbox" id="theme-select" />
+                  <label for="theme-select">深色主题</label>
+                </div>
+              </div>
+              <div class="form-group form-row justify-content-center small-margin align-bottom">
+                <button class="btn btn-success" type="submit" id="settings-button">应用并保存</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="card themed" id="settings-connected-message" hidden>
+          <div class="card-body">
+            <h5 class="card-title">设置</h5>
+            <div>连接或托管服务器时无法修改设置。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="restartModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content themed">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">立即重启？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">您修改的设置需要重启应用后才能生效。</div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-dismiss="modal">稍后重启</button>
+        <button class="btn btn-success" type="button" onclick="restart">立即重启</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content themed">
+      <div class="modal-header">
+        <h5 class="modal-title" id="version-alert-text"></h5>
+        <button class="close" type="button" data-dismiss="modal" aria-label="关闭">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-dismiss="modal">稍后更新</button>
+        <button class="btn btn-success" type="button" id="version_alert_button">立即更新</button>
+      </div>
+    </div>
+  </div>
+</div>
+
     <div class="modal-content themed">
       <div class="modal-header">
         <h5 class="modal-title" id="version-alert-text"></h5>
