@@ -25,13 +25,13 @@
           <div class="card-body" id="join-div">
             <h5 class="card-title">加入会话</h5>
             <form class="needs-validation form-div" id="main-form-join" novalidate>
-              <div class="col-sm-auto bottom-margin" id="join-ip-div" hidden>
+              <div class="col-sm-auto bottom-margin" id="join-ip-div">
                 <label for="join-ip-input">服务器 IP 或主机名</label>
                 <input class="form-control themed" type="text" id="join-ip-input" aria-describedby="ip-feedback" placeholder="192.168.1.10" required />
                 <div class="valid-feedback">格式正确</div>
                 <div class="invalid-feedback" id="ip-feedback">请输入有效的 IP 地址或主机名。</div>
               </div>
-              <div class="col-sm-auto bottom-margin" id="join-port-div" hidden>
+              <div class="col-sm-auto bottom-margin" id="join-port-div">
                 <label for="join-port-input">端口</label>
                 <input class="form-control themed" type="text" id="join-port-input" aria-describedby="join-port-feedback" placeholder="3000" required />
                 <div class="valid-feedback">格式正确</div>
@@ -63,7 +63,7 @@
             <small class="text-muted m-1" id="external-ipv6"></small>
             <small class="text-muted m-1" id="session-id"></small>
             <form class="needs-validation form-div" id="main-form-host" novalidate>
-              <div class="form-group col-sm-auto bottom-margin" id="port-div" hidden>
+              <div class="form-group col-sm-auto bottom-margin" id="port-div">
                 <label for="port-input">端口</label>
                 <input class="form-control themed" type="text" id="port-input-host" aria-describedby="port-feedback" placeholder="3000" required />
                 <div class="valid-feedback">格式正确</div>
