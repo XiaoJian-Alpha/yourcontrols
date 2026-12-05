@@ -154,3 +154,343 @@ body {
     font-size: 11px;
     letter-spacing: 0.3px;
 }
+
+/* ==========================================================================
+   以下是中文版追加的美化样式（在原有规则之后，仅覆盖视觉，不改任何结构）
+   ========================================================================== */
+
+:root {
+    --yc-radius-xl: 22px;
+    --yc-radius-lg: 16px;
+    --yc-radius-md: 12px;
+    --yc-radius-pill: 999px;
+    --yc-accent: #4f6ef7;
+    --yc-accent-2: #7a5cff;
+    --yc-soft: #f5f8fe;
+    --yc-muted: #6b7a99;
+    --yc-shadow: 0 14px 32px -16px rgba(31, 49, 99, .32), 0 3px 10px -5px rgba(31, 49, 99, .14);
+    --yc-ease: cubic-bezier(.22, .8, .28, 1);
+}
+
+/* 全局字体与滚动条 */
+body {
+    font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    padding-bottom: 30px;
+}
+
+body::-webkit-scrollbar { width: 10px; }
+body::-webkit-scrollbar-thumb {
+    border-radius: var(--yc-radius-pill);
+    background: rgba(120, 140, 180, .35);
+}
+body::-webkit-scrollbar-track { background: transparent; }
+
+/* Logo 圆润化 */
+.logo-image {
+    border-radius: var(--yc-radius-xl);
+    filter: drop-shadow(0 14px 26px -16px rgba(31, 49, 99, .5));
+}
+
+/* 卡片：圆角 + 柔和阴影 + 悬停微浮动 */
+.card {
+    margin: 8px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: var(--yc-radius-xl);
+    box-shadow: var(--yc-shadow);
+    overflow: hidden;
+    transition: transform .32s var(--yc-ease), box-shadow .32s var(--yc-ease);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 44px -20px rgba(31, 49, 99, .42), 0 5px 14px -6px rgba(31, 49, 99, .18);
+}
+
+body.dark .card {
+    border-color: rgba(255, 255, 255, .06);
+    box-shadow: 0 18px 38px -18px rgba(0, 0, 0, .7);
+}
+
+.card-body {
+    padding: 22px 24px 24px;
+}
+
+/* 标题：左侧渐变色条 */
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.card-title::before {
+    content: "";
+    width: 7px;
+    height: 17px;
+    border-radius: var(--yc-radius-pill);
+    background: linear-gradient(180deg, var(--yc-accent), var(--yc-accent-2));
+}
+
+/* 状态条：整宽、圆角、呼吸点 */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 16px 0;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--yc-radius-lg);
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .4);
+    transition: background .4s var(--yc-ease);
+}
+
+.alert .rectangle {
+    margin-left: auto;
+    margin-top: 0;
+    width: 42px;
+    height: 9px;
+    border-radius: var(--yc-radius-pill);
+}
+
+/* 输入框：胶囊形 */
+.form-control {
+    padding: 10px 16px;
+    font-size: 14px;
+    border: 1.5px solid transparent;
+    border-radius: var(--yc-radius-pill);
+    background: var(--yc-soft);
+    box-shadow: none;
+    transition: border-color .25s var(--yc-ease),
+                background .25s var(--yc-ease),
+                box-shadow .25s var(--yc-ease);
+}
+
+.form-control:hover { background: #eef3fd; }
+
+.form-control:focus {
+    background: #fff;
+    border-color: var(--yc-accent);
+    box-shadow: 0 0 0 4px rgba(79, 110, 247, .16);
+}
+
+body.dark .form-control { background: #111932 !important; }
+body.dark .form-control:hover,
+body.dark .form-control:focus { background: #0d1428 !important; }
+
+/* 下拉框自定义箭头 */
+select.form-control {
+    appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%236b7a99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* 数字输入框去掉浏览器上下箭头 */
+input[type="number"].form-control::-webkit-outer-spin-button,
+input[type="number"].form-control::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* 标签 */
+label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--yc-muted);
+    letter-spacing: .3px;
+}
+
+/* 单选：胶囊按钮样式 */
+.form-check {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-left: 0;
+}
+
+.form-check-inline {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.form-check-input {
+    position: static;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: var(--yc-accent);
+    cursor: pointer;
+}
+
+.form-check-label {
+    margin: 0 0 0 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--yc-muted);
+    background: var(--yc-soft);
+    border-radius: var(--yc-radius-pill);
+    cursor: pointer;
+    transition: all .22s var(--yc-ease);
+}
+
+.form-check-label:hover {
+    color: #17223b;
+    background: #eaf0fc;
+}
+
+.form-check-input:checked + .form-check-label {
+    color: #fff;
+    background: linear-gradient(135deg, var(--yc-accent), var(--yc-accent-2));
+    box-shadow: 0 8px 16px -10px rgba(79, 110, 247, .9);
+}
+
+body.dark .form-check-label { background: #111932; color: #93a1c4; }
+body.dark .form-check-label:hover { color: #fff; background: #1a2340; }
+
+/* 按钮：胶囊 */
+.btn {
+    padding: 9px 28px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    border: none;
+    border-radius: var(--yc-radius-pill);
+    box-shadow: 0 10px 20px -14px rgba(31, 49, 99, .6);
+    transition: transform .2s var(--yc-ease), box-shadow .2s var(--yc-ease), filter .2s var(--yc-ease);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.btn:active { transform: translateY(0) scale(.98); }
+
+.btn:disabled {
+    opacity: .55;
+    transform: none;
+    filter: none;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #2fd6a4, #12a97a);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--yc-accent), var(--yc-accent-2));
+}
+
+/* 小按钮（客户端列表里的给控制/观察） */
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+/* 网络统计两栏圆角块 */
+.network-left,
+.network-right {
+    float: none;
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    border-radius: var(--yc-radius-lg);
+    background: var(--yc-soft);
+}
+
+body.dark .network-left,
+body.dark .network-right { background: #111932; }
+
+.network-left p,
+.network-right p {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+}
+
+.network-left p:first-child,
+.network-right p:first-child {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 客户端列表条目 */
+#connection-list {
+    display: grid;
+    gap: 8px;
+}
+
+.list-group-item {
+    padding: 10px 14px;
+    border: none !important;
+    border-radius: var(--yc-radius-md) !important;
+    background: var(--yc-soft) !important;
+    transition: background .22s var(--yc-ease), transform .22s var(--yc-ease);
+}
+
+.list-group-item:hover {
+    background: #eef3fd !important;
+    transform: translateX(2px);
+}
+
+body.dark .list-group-item { background: #111932 !important; }
+body.dark .list-group-item:hover { background: #0d1428 !important; }
+
+.entry-text-observe { color: #8a97b3; }
+.entry-text-in-control { color: #16a085; }
+
+/* 模拟器面板 */
+.emulator-chip { border-radius: var(--yc-radius-pill); }
+.badge { border-radius: var(--yc-radius-pill); padding: 4px 9px; }
+
+.table,
+.table thead th {
+    border: none;
+}
+
+/* 弹窗圆角 */
+.modal-content {
+    border: none;
+    border-radius: var(--yc-radius-xl);
+    overflow: hidden;
+    box-shadow: 0 36px 72px -28px rgba(15, 25, 50, .6);
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+    border: none;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* 深色主题下的 muted 文本 */
+body.dark .text-muted { color: #8b99bb !important; }
+
+/* 响应式：窄窗口时网络统计与按钮换行 */
+@media (max-width: 720px) {
+    .network-left,
+    .network-right { width: 100%; }
+    .entry-button { float: none; margin: 4px 0 0 0; }
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .001ms !important;
+        animation-duration: .001ms !important;
+    }
+}
