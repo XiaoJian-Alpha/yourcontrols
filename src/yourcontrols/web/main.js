@@ -1,4 +1,4 @@
-var connect_button = document.getElementById("connect-button");
+﻿var connect_button = document.getElementById("connect-button");
 var server_button = document.getElementById("server-button");
 var settings_button = document.getElementById("settings-button");
 var alert = document.getElementById("alert");
@@ -17,7 +17,7 @@ var aircraft_list_button = document.getElementById("aircraft-page");
 var port_input_host = document.getElementById("port-input-host");
 
 var username = document.getElementById("username-input");
-var sessionInput = document.getElementById("session-input");
+// 直连专用版：无会话代码输入框
 var timeout_input = document.getElementById("timeout-input");
 var theme_selector = document.getElementById("theme-select");
 var streamer_mode = document.getElementById("streamer-mode");
@@ -28,21 +28,16 @@ var port_div = document.getElementById("port-div");
 var server_div = document.getElementById("server-div");
 
 var rectangle_status = document.getElementById("rectangle-status");
-// Radios
+// Radios（直连专用版：仅保留 IP 协议选择，连接方式固定为直连）
 var session_ip4radio = document.getElementById("session-ip4");
 var server_ip4radio = document.getElementById("server-ip4");
 var session_ip6radio = document.getElementById("session-ip6");
 var server_ip6radio = document.getElementById("server-ip6");
-var cloudMethod = document.getElementById("punchthrough-radio");
-var directMethod = document.getElementById("direct-radio");
-var relayMethod = document.getElementById("relay-radio");
 
-var sessionDiv = document.getElementById("session-div");
+// 直连专用版：无会话代码区域
 var sessionIpRadios = document.getElementById("session-ip-radios");
 var joinIpDiv = document.getElementById("join-ip-div");
 var joinPortDiv = document.getElementById("join-port-div");
-var joinConnectDirect = document.getElementById("join-connect-direct");
-var joinConnectCloud = document.getElementById("join-connect-cloud");
 var joinIpInput = document.getElementById("join-ip-input");
 var joinPortInput = document.getElementById("join-port-input");
 
@@ -118,29 +113,19 @@ function OnConnected() {
     is_connected = true;
 
     port_input_host.disabled = true;
-    sessionInput.disabled = true;
     session_ip4radio.disabled = true;
     server_ip4radio.disabled = true;
     session_ip6radio.disabled = true;
     server_ip6radio.disabled = true;
-    cloudMethod.disabled = true;
-    relayMethod.disabled = true;
-    directMethod.disabled = true;
 
-    joinConnectCloud.disabled = true;
-    joinConnectDirect.disabled = true;
     joinIpInput.disabled = true;
     joinPortInput.disabled = true;
 
     if (streamer_mode.checked) {
         joinIpInput.value = joinIpInput.value.split(/\d/).join("X");
-        cacheSessionInput.value = sessionInput.value.replace(".", "X");
         $("#external-ipv4").text("显示 IPv4");
         $("#external-ipv6").text("显示 IPv6");
-        $("#session-id").text("显示会话代码")
     }
-
-
 
     SetStuffVisible(true);
 
@@ -157,23 +142,16 @@ function OnDisconnect(text) {
     port_input_host.disabled = false;
 
     session_ip4radio.disabled = false;
-    sessionInput.disabled = false;
     server_ip4radio.disabled = false;
     session_ip6radio.disabled = false;
     server_ip6radio.disabled = false;
-    relayMethod.disabled = false;
-    cloudMethod.disabled = false;
-    directMethod.disabled = false;
 
-    joinConnectCloud.disabled = false;
-    joinConnectDirect.disabled = false;
     joinIpInput.disabled = false;
     joinPortInput.disabled = false;
 
     connectionList.clear();
 
     joinIpInput.value = cacheIpInput;
-    sessionInput.value = cacheSessionInput;
     forceButton.hidden = true;
 
     observerButton.hidden = true;
@@ -192,16 +170,11 @@ function OnDisconnect(text) {
 }
 
 function SetSessionCode(code) {
+    // 直连专用版：不使用会话代码，始终隐藏
     session_code = code
-    if (code == "") {
-        $("#external-ipv4").show();
-        $("#external-ipv6").show();
-        $("#session-id").hide()
-    } else {
-        $("#session-id").show().text("会话代码：" + code);
-        $("#external-ipv4").hide();
-        $("#external-ipv6").hide();
-    }
+    $("#external-ipv4").show();
+    $("#external-ipv6").show();
+    $("#session-id").hide()
 }
 
 function ServerClientPageChange(isClient) {
@@ -367,8 +340,7 @@ function MessageReceived(data) {
             fs2024List.addAircraft(data["data"]);
             break;
         case "version":
-            $("#updateModal").modal();
-            version_alert_text.innerHTML = "发现新版本" + data["data"];
+            // 直连专用版：屏蔽版本更新弹窗，避免更新覆盖汉化
             break;
         case "update_failed":
             updateFailed();
@@ -465,30 +437,6 @@ alert.updatetext = function (typeString, text) {
     alert.childNodes[0].nodeValue = text;
 };
 
-cloudMethod.addEventListener("change", function () {
-    port_div.hidden = true;
-});
-
-directMethod.addEventListener("change", function () {
-    port_div.hidden = false;
-});
-
-relayMethod.addEventListener("change", function () {
-    port_div.hidden = true;
-});
-
-joinConnectCloud.addEventListener("change", function () {
-    sessionDiv.hidden = false;
-    joinPortDiv.hidden = true;
-    joinIpDiv.hidden = true;
-});
-
-joinConnectDirect.addEventListener("change", function () {
-    sessionDiv.hidden = true;
-    joinPortDiv.hidden = false;
-    joinIpDiv.hidden = false;
-});
-
 joinPortInput.addEventListener("change", function () {
     port_input_host.value = joinPortInput.value;
 });
@@ -530,10 +478,6 @@ timeout_input.addEventListener('input', function () {
     }
 });
 
-$("input[type=radio][name=connectionRadios]").change(function () {
-    $("#host-ip-radios").attr("hidden", $("#direct-radio").prop("checked"))
-})
-
 $("#settings-form").submit(function (e) {
     e.preventDefault();
 
@@ -571,15 +515,9 @@ $("#server-button").click(function (e) {
         return;
     }
 
-    // Get radio button
-    const method = cloudMethod.checked
-        ? cloudMethod.value
-        : relayMethod.checked
-            ? relayMethod.value
-            : directMethod.checked
-                ? directMethod.value
-                : "";
-    const port_ok = method == "cloudServer" ? true : ValidateInt(port_input_host);
+    // 直连专用版：连接方式固定为 direct
+    const method = "direct";
+    const port_ok = ValidateInt(port_input_host);
 
     if (!port_ok || !ValidateName(username)) {
         return;
@@ -596,7 +534,6 @@ $("#server-button").click(function (e) {
         type: "startServer",
         port: parseInt(port_input_host.value) || 0,
         is_ipv6: server_ip6radio.checked,
-        // use_upnp: use_upnp.checked,
         use_upnp: true,
         username: username.value,
         method: method,
@@ -619,39 +556,30 @@ $("#connect-button").click(function (e) {
         return;
     }
 
-    var method = joinConnectCloud.checked
-        ? joinConnectCloud.value
-        : joinConnectDirect.checked
-            ? joinConnectDirect.value
-            : "";
-
     cacheIpInput = joinIpInput.value.trim();
-    cacheSessionInput = sessionInput.value.toUpperCase().trim();
 
     var data = {
         type: "connect",
-        session_id: cacheSessionInput,
         username: username.value.trim(),
-        method: method,
+        method: "direct",
         isipv6: session_ip6radio.checked,
     };
 
-    if (joinConnectDirect.checked) {
-        if (ValidateIp(joinIpInput)) {
-            data["ip"] = cacheIpInput;
-        } else if (ValidateHostname(sessionInput)) {
-            data["hostname"] = cacheIpInput;
-        } else {
-            return;
-        }
-
-        if (!ValidateInt(joinPortInput)) {
-            return;
-        }
-
-        data["session_id"] = null; // Joining directly should never include a session_id
-        data["port"] = parseInt(joinPortInput.value);
+    // 直连专用版：必须提供 IP 或主机名
+    if (ValidateIp(joinIpInput)) {
+        data["ip"] = cacheIpInput;
+    } else if (ValidateHostname(joinIpInput)) {
+        data["hostname"] = cacheIpInput;
+    } else {
+        return;
     }
+
+    if (!ValidateInt(joinPortInput)) {
+        return;
+    }
+
+    data["session_id"] = null;
+    data["port"] = parseInt(joinPortInput.value);
 
     FormButtonsDisabled(true);
     invoke(data);
@@ -731,12 +659,4 @@ $(function () {
         .fail(function () {
             $("#external-ipv6").hide();
         });
-
-    $("#session-id").click(function () {
-        if ($("#session-id").text() == "显示会话代码") {
-            $("#session-id").text("会话代码：" + session_code);
-        } else {
-            $("#session-id").text("显示会话代码");
-        }
-    })
 });
