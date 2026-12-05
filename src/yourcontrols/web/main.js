@@ -99,8 +99,8 @@ function SetStuffVisible(connected) {
 }
 
 function ResetForm() {
-    connect_button.updatetext("success", "Connect");
-    server_button.updatetext("primary", "Start Server");
+    connect_button.updatetext("success", "连接");
+    server_button.updatetext("primary", "启动服务器");
 }
 
 function FormButtonsDisabled(disabled) {
@@ -110,8 +110,8 @@ function FormButtonsDisabled(disabled) {
 }
 
 function OnConnected() {
-    connect_button.updatetext("danger", "Disconnect");
-    server_button.updatetext("danger", "Stop Server");
+    connect_button.updatetext("danger", "断开连接");
+    server_button.updatetext("danger", "停止服务器");
     observerButton.hidden = false;
 
     FormButtonsDisabled(false);
@@ -135,9 +135,9 @@ function OnConnected() {
     if (streamer_mode.checked) {
         joinIpInput.value = joinIpInput.value.split(/\d/).join("X");
         cacheSessionInput.value = sessionInput.value.replace(".", "X");
-        $("#external-ipv4").text("Show IPv4");
-        $("#external-ipv6").text("Show IPv6");
-        $("#session-id").text("Show Session Code")
+        $("#external-ipv4").text("显示 IPv4");
+        $("#external-ipv6").text("显示 IPv6");
+        $("#session-id").text("显示会话代码")
     }
 
 
@@ -198,7 +198,7 @@ function SetSessionCode(code) {
         $("#external-ipv6").show();
         $("#session-id").hide()
     } else {
-        $("#session-id").show().text("Session Code: " + code);
+        $("#session-id").show().text("会话代码：" + code);
         $("#external-ipv4").hide();
         $("#external-ipv6").hide();
     }
@@ -265,38 +265,38 @@ function LoadSettings(newSettings) {
 
 function UpdateMetrics(metrics) {
     downloadBandwidth.textContent =
-        "↓ " + metrics.receiveBandwidth.toFixed(2) + "KB/s";
-    downloadRate.textContent = Math.floor(metrics.receivePackets) + " Packets/s";
+        "↓ " + metrics.receiveBandwidth.toFixed(2) + " KB/s";
+    downloadRate.textContent = Math.floor(metrics.receivePackets) + " 数据包/秒";
     uploadBandwidth.textContent =
         "↑ " + metrics.sentBandwidth.toFixed(2) + " KB/s";
-    uploadRate.textContent = Math.floor(metrics.sentPackets) + " Packets/s";
+    uploadRate.textContent = Math.floor(metrics.sentPackets) + " 数据包/秒";
     networkLoss.textContent =
-        (metrics.packetLoss * 100).toFixed(2) + "% Packet loss";
-    ping.textContent = metrics.ping.toFixed(0) + "ms";
+        (metrics.packetLoss * 100).toFixed(2) + "% 丢包";
+    ping.textContent = metrics.ping.toFixed(0) + " 毫秒";
 }
 
 // Handle server messages
 function MessageReceived(data) {
     switch (data["type"]) {
         case "attempt":
-            alert.updatetext("warning", "Attempting connection...");
+            alert.updatetext("warning", "正在尝试连接…");
             break;
         case "connected":
             is_client = true;
-            alert.updatetext("success", "Connected to server.");
-            connect_button.updatetext("danger", "Disconnect");
+            alert.updatetext("success", "已连接到服务器。");
+            connect_button.updatetext("danger", "断开连接");
             $("#not_server_running").append(forceButton);
             OnConnected();
             break;
         case "server_fail":
-            OnDisconnect("Server failed to start. Reason: " + data["data"]);
+            OnDisconnect("服务器启动失败。原因：" + data["data"]);
             break;
         case "client_fail":
-            OnDisconnect("Client disconnected. Reason: " + data["data"]);
+            OnDisconnect("客户端已断开。原因：" + data["data"]);
             break;
         case "server":
             is_client = false;
-            alert.updatetext("success", "Server started!");
+            alert.updatetext("success", "服务器已启动！");
             $("#not_user_client").append(forceButton);
             OnConnected();
             break;
@@ -304,7 +304,7 @@ function MessageReceived(data) {
             is_client = false;
             forceButton.hidden = false;
             $("#not_server_running").append(forceButton);
-            alert.updatetext("success", "You are now hosting!");
+            alert.updatetext("success", "你正在托管会话！");
             break;
         case "error":
             alert.updatetext("danger", data["data"]);
@@ -368,7 +368,7 @@ function MessageReceived(data) {
             break;
         case "version":
             $("#updateModal").modal();
-            version_alert_text.innerHTML = "New version is available" + data["data"];
+            version_alert_text.innerHTML = "发现新版本" + data["data"];
             break;
         case "update_failed":
             updateFailed();
@@ -663,14 +663,14 @@ function update() {
     });
     version_alert_button.classList.add("btn-primary");
     version_alert_button.classList.remove("btn-danger");
-    version_alert_button.innerHTML = "Downloading....";
+    version_alert_button.innerHTML = "正在下载…";
     version_alert_button.disabled = true;
 }
 
 function updateFailed() {
     version_alert_button.classList.remove("btn-primary");
     version_alert_button.classList.add("btn-danger");
-    version_alert_button.innerHTML = "Failed. Retry?";
+    version_alert_button.innerHTML = "下载失败，重试？";
     version_alert_button.disabled = false;
 }
 
@@ -702,13 +702,13 @@ $(function () {
     })
         .done(function (ip) {
             $("#external-ipv4").click(function () {
-                if ($("#external-ipv4").text() == "Show IPv4") {
-                    $("#external-ipv4").text("IPv4: " + ip);
+                if ($("#external-ipv4").text() == "显示 IPv4") {
+                    $("#external-ipv4").text("IPv4：" + ip);
                 } else {
-                    $("#external-ipv4").text("Show IPv4");
+                    $("#external-ipv4").text("显示 IPv4");
                 }
             });
-            $("#external-ipv4").text("IPv4: " + ip);
+            $("#external-ipv4").text("IPv4：" + ip);
         })
         .fail(function () {
             $("#external-ipv4").hide();
@@ -720,23 +720,23 @@ $(function () {
     })
         .done(function (ip) {
             $("#external-ipv6").click(function () {
-                if ($("#external-ipv6").text() == "Show IPv6") {
-                    $("#external-ipv6").text("IPv6: " + ip);
+                if ($("#external-ipv6").text() == "显示 IPv6") {
+                    $("#external-ipv6").text("IPv6：" + ip);
                 } else {
-                    $("#external-ipv6").text("Show IPv6");
+                    $("#external-ipv6").text("显示 IPv6");
                 }
             })
-            $("#external-ipv6").text("IPv6: " + ip);
+            $("#external-ipv6").text("IPv6：" + ip);
         })
         .fail(function () {
             $("#external-ipv6").hide();
         });
 
     $("#session-id").click(function () {
-        if ($("#session-id").text() == "Show Session Code") {
-            $("#session-id").text("Session Code: " + session_code);
+        if ($("#session-id").text() == "显示会话代码") {
+            $("#session-id").text("会话代码：" + session_code);
         } else {
-            $("#session-id").text("Show Session Code");
+            $("#session-id").text("显示会话代码");
         }
     })
 });
