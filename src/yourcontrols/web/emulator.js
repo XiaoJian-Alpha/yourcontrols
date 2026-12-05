@@ -24,7 +24,7 @@ function EmulatorSetConnectionState(connected, isClient) {
         emulatorRowMap = {};
         emulatorRows.innerHTML = "";
         emulatorSelect.innerHTML = "";
-        emulatorEmpty.textContent = "No variables added.";
+        emulatorEmpty.textContent = "尚未添加任何变量。";
         EmulatorShowTable();
         return;
     }
@@ -143,7 +143,7 @@ function EmulatorAddRow(id, name, varType, value) {
     var removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.className = "btn btn-outline-danger btn-sm emulator-remove";
-    removeButton.textContent = "Remove";
+    removeButton.textContent = "移除";
     removeButton.addEventListener("click", function () {
         if (!emulatorRowMap[id]) {
             return;
@@ -169,7 +169,7 @@ function EmulatorAddRow(id, name, varType, value) {
         chipCell.appendChild(chip);
     }
 
-    addChip("Toggle", function () {
+    addChip("切换", function () {
         var current = parseFloat(valueInput.value) || 0;
         var next = current > 0 ? 0 : 1;
         valueInput.value = next;
