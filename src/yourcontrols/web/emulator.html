@@ -1,28 +1,28 @@
 <div class="col-12" id="emulator-panel" hidden>
     <div class="card themed">
         <div class="card-body">
-            <h5 class="card-title">Emulator Client</h5>
+            <h5 class="card-title">模拟器客户端</h5>
             <div class="form-row align-items-end emulator-controls">
                 <div class="form-group col-sm-8 bottom-margin">
-                    <label for="emulator-var-select">Variable</label>
+                    <label for="emulator-var-select">变量</label>
                     <select id="emulator-var-select" class="form-control themed"></select>
                 </div>
                 <div class="form-group col-sm-4 bottom-margin">
                     <button id="emulator-add-var" class="btn btn-outline-primary w-100" type="button">
-                        Add Variable
+                        添加变量
                     </button>
                 </div>
             </div>
-            <div id="emulator-empty" class="themed emulator-empty">No variables added.</div>
+            <div id="emulator-empty" class="themed emulator-empty">尚未添加任何变量。</div>
             <div class="table-responsive">
                 <table class="table table-sm table-borderless emulator-table themed" id="emulator-table" hidden>
                     <thead>
                         <tr>
-                            <th scope="col">Variable</th>
-                            <th scope="col">Type</th>
-                            <th scope="col">Value</th>
-                            <th scope="col">Quick Set</th>
-                            <th scope="col">Actions</th>
+                            <th scope="col">变量</th>
+                            <th scope="col">类型</th>
+                            <th scope="col">值</th>
+                            <th scope="col">快捷设置</th>
+                            <th scope="col">操作</th>
                         </tr>
                     </thead>
                     <tbody id="emulator-rows"></tbody>
