@@ -3,7 +3,7 @@ on: [workflow_dispatch]
 jobs:
   release:
     environment: Production
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
       - name: Build executable
         run: cargo build --release --all-features
         env:
-          CXXFLAGS: "/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /EHsc"
+          CFLAGS: "/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /EHsc"
 
       - name: Zip files
         run: python scripts/build.py
