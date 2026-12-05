@@ -42,6 +42,8 @@ jobs:
 
       - name: Build executable
         run: cargo build --release --all-features
+        env:
+          CXXFLAGS: "/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS /EHsc"
 
       - name: Zip files
         run: python scripts/build.py
