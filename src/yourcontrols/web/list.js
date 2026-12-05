@@ -30,16 +30,16 @@ ConnectionList.prototype.add = function(name) {
     var controlButton = document.createElement("button")
     controlButton.className = "btn btn-outline-primary btn-sm entry-button"
     controlButton.type = "button"
-    controlButton.innerHTML = "Give Control"
+    controlButton.innerHTML = "给予控制权"
 
     var observeButton = document.createElement("button")
     observeButton.className = "btn btn-outline-secondary btn-sm entry-button"
     observeButton.type = "button"
-    observeButton.innerHTML = "Observer"
+    observeButton.innerHTML = "观察者"
 
     var statusText = document.createElement("p")
     statusText.className = "entry-button"
-    statusText.innerHTML = "In Control"
+    statusText.innerHTML = "控制中"
     statusText.hidden = true
     // Add as childs
     listItem.appendChild(controlButton)
@@ -125,7 +125,7 @@ ConnectionListItem.prototype.controlButtonClicked = function() {
 }
 
 ConnectionListItem.prototype.setInControl = function(inControl) {
-    this.statusText.innerHTML = "In Control"
+    this.statusText.innerHTML = "控制中"
     this.statusText.classList.toggle("entry-text-observe", !inControl)
     this.statusText.classList.toggle("entry-text-in-control", inControl)
     this.statusText.hidden = !inControl
@@ -133,7 +133,7 @@ ConnectionListItem.prototype.setInControl = function(inControl) {
 
 ConnectionListItem.prototype.setObserver = function(observing) {
     this.is_observer = observing
-    this.statusText.innerHTML = "Observing"
+    this.statusText.innerHTML = "观察中"
     this.statusText.classList.toggle("entry-text-observe", observing)
     this.statusText.classList.toggle("entry-text-in-control", !observing)
     this.statusText.hidden = !observing || !is_client
