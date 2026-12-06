@@ -1,4 +1,4 @@
-﻿var connect_button = document.getElementById("connect-button");
+var connect_button = document.getElementById("connect-button");
 var server_button = document.getElementById("server-button");
 var settings_button = document.getElementById("settings-button");
 var alert = document.getElementById("alert");
@@ -220,15 +220,25 @@ function ValidateHostname(e) {
 }
 
 function LoadSettings(newSettings) {
-    joinPortInput.value = newSettings.port;
-    port_input_host.value = newSettings.port;
+    // 修复：仅当配置中有值时才覆盖，避免程序启动时清空用户已输入的内容
+    if (newSettings.port) {
+        joinPortInput.value = newSettings.port;
+        port_input_host.value = newSettings.port;
+    }
 
-    joinIpInput.value = newSettings.ip;
+    if (newSettings.ip) {
+        joinIpInput.value = newSettings.ip;
+    }
+
     streamer_mode.checked = newSettings.streamer_mode;
     instructor_mode.checked = newSettings.instructor_mode;
 
-    username.value = newSettings.name;
-    timeout_input.value = newSettings.conn_timeout;
+    if (newSettings.name !== undefined && newSettings.name !== null && newSettings.name.trim() !== "") {
+        username.value = newSettings.name;
+    }
+    if (newSettings.conn_timeout) {
+        timeout_input.value = newSettings.conn_timeout;
+    }
     theme_selector.checked = newSettings.ui_dark_theme;
 
     setTheme(newSettings.ui_dark_theme);
